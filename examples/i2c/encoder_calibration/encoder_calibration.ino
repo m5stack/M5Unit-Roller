@@ -46,6 +46,8 @@ void loop()
                 RollerI2C.setOutput(0);
                 RollerI2C.setMode(ROLLER_MODE_SPEED);
                 RollerI2C.setSpeed(240000);
+                // Unit Roller485: 100000 x 0.01 mA = 1 A. This is a short-term limit.
+                // Without forced cooling, keep continuous phase current at or below 0.5 A.
                 RollerI2C.setSpeedMaxCurrent(100000);
                 RollerI2C.setOutput(1);
                 is_roller_calibrated = 1;

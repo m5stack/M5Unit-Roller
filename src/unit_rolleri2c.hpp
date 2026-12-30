@@ -99,13 +99,13 @@ public:
      * can be drawn by the motor when operating at maximum speed, which helps prevent
      * overheating or damage to the device.
      *
-     * @param current A 32-bit signed integer representing the desired current limit.
-     *                The valid range is from -120,000 to 120,000, which corresponds
-     *                to the allowable current levels in milliamps.
+     * @param current Raw speed-loop limit in 0.01 mA units (registers 0x50-0x53).
+     *                The protocol range is -120000 to 120000. For example, 50000
+     *                represents 500 mA. Check the device's continuous current rating.
      *
      * @note Ensure that I2C communication has been properly initialized
      *       before calling this function. The specific register being written
-     *       to is identified by the constant UnitRollerI2C_SPEED_MAX_CURRENT_REG.
+     *       to is identified by the constant I2C_SPEED_MAX_CURRENT_REG.
      */
     void setSpeedMaxCurrent(int32_t current);
 
@@ -596,13 +596,11 @@ public:
      * This value can be useful for ensuring safe operation and preventing
      * overcurrent conditions.
      *
-     * @return int32_t The maximum current value, as a signed 32-bit integer.
-     *                 The value may represent current in units such as milliamps
-     *                 (mA) or another relevant measure, depending on the device's
-     *                 specifications.
+     * @return int32_t Raw speed-loop current limit in 0.01 mA units.
+     *                 Divide by 100.0f to get milliamps.
      *
      * @note The function reads 4 bytes of data starting from the register
-     *       (UnitRollerI2C_SPEED_MAX_CURRENT_REG). Ensure that I2C communication
+     *       (I2C_SPEED_MAX_CURRENT_REG). Ensure that I2C communication
      *       has been properly initialized before calling this function.
      */
     int32_t getSpeedMaxCurrent(void);
@@ -777,13 +775,11 @@ public:
      * for monitoring the power supply conditions and ensuring that the
      * device operates within acceptable voltage levels.
      *
-     * @return int32_t The input voltage value, as a signed 32-bit integer.
-     *                 The specific unit of measurement may vary, commonly
-     *                 represented in volts (V) or millivolts (mV), depending
-     *                 on the device's specifications.
+     * @return int32_t Raw input voltage in 0.01 V units (registers 0x34-0x37).
+     *                 Divide by 100.0f to get volts. For example, 1200 means 12 V.
      *
      * @note The function reads 4 bytes of data starting from the register
-     *       (UnitRollerI2C_VIN_REG). Ensure that I2C communication has been
+     *       (I2C_VIN_REG). Ensure that I2C communication has been
      *       properly initialized before calling this function.
      */
     int32_t getVin(void);
